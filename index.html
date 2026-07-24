@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatBolt | AI That Works at the Speed of Thought</title>
+  <meta name="description" content="Lightning-fast AI conversations for everyone. Build, create, analyze, and automate with ChatBolt.">
+  
+  <!-- Tailwind CSS (via CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: '#0A0A0A',
+            surface: '#111111',
+            primary: '#00E5A8',
+            secondary: '#5B8CFF',
+            accent: '#8B5CF6',
+            text: '#FFFFFF',
+            'muted-text': '#A1A1AA',
+            border: 'rgba(255,255,255,0.08)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col relative selection:bg-primary/30 selection:text-primary">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center glow">
+          <i data-lucide="zap" class="w-5 h-5 text-primary"></i>
+        </div>
+        <span class="font-bold text-xl tracking-tight text-white">ChatBolt</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-sm text-muted-text hover:text-white transition-colors">Features</a>
+        <a href="#solutions" class="text-sm text-muted-text hover:text-white transition-colors">Solutions</a>
+        <a href="#pricing" class="text-sm text-muted-text hover:text-white transition-colors">Pricing</a>
+        <a href="#docs" class="text-sm text-muted-text hover:text-white transition-colors">Docs</a>
+        <a href="#resources" class="text-sm text-muted-text hover:text-white transition-colors">Resources</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4">
+        <button class="text-sm font-medium text-white hover:text-primary transition-colors px-4 py-2">
+          Login
+        </button>
+        <button class="text-sm font-medium bg-primary/10 text-primary border border-primary/30 px-5 py-2.5 rounded-full hover:bg-primary/20 transition-all glow-hover">
+          Get Started
+        </button>
+      </div>
+      
+      <button id="mobile-menu-btn" class="md:hidden text-white">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 glass border-b border-border p-4 flex-col gap-4">
+      <a href="#features" class="text-muted-text p-2 hover:bg-white/5 rounded-md">Features</a>
+      <a href="#solutions" class="text-muted-text p-2 hover:bg-white/5 rounded-md">Solutions</a>
+      <a href="#pricing" class="text-muted-text p-2 hover:bg-white/5 rounded-md">Pricing</a>
+      <a href="#docs" class="text-muted-text p-2 hover:bg-white/5 rounded-md">Docs</a>
+      <div class="flex flex-col gap-2 mt-4 pt-4 border-t border-border/50">
+        <button class="w-full text-center py-2 text-white">Login</button>
+        <button class="w-full py-2 bg-primary/10 text-primary rounded-md border border-primary/30">Get Started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <!-- Glow Background -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-50 pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        
+        <div class="flex flex-col gap-8 animate-on-scroll">
+          <h1 class="text-5xl lg:text-7xl font-bold leading-tight tracking-tighter">
+            AI That Works at the <span class="text-gradient">Speed of Thought.</span>
+          </h1>
+          
+          <p class="text-lg text-muted-text max-w-xl leading-relaxed">
+            Build, create, analyze, and automate with ChatBolt—your intelligent AI assistant designed for individuals, teams, and enterprises.
+          </p>
+          
+          <div class="flex flex-wrap gap-4">
+            <button class="flex items-center gap-2 bg-primary text-black font-semibold px-8 py-4 rounded-full hover:bg-primary/90 transition-all glow shadow-[0_0_20px_rgba(0,229,168,0.3)]">
+              Get Started
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <button class="flex items-center gap-2 bg-surface/50 text-white font-medium px-8 py-4 rounded-full border border-border hover:bg-surface transition-all">
+              <i data-lucide="play" class="w-5 h-5"></i>
+              Watch Demo
+            </button>
+          </div>
+          
+          <div class="flex flex-wrap gap-6 pt-4">
+            <div class="flex items-center gap-2 text-sm text-muted-text">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> GPT-powered
+            </div>
+            <div class="flex items-center gap-2 text-sm text-muted-text">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> Secure
+            </div>
+            <div class="flex items-center gap-2 text-sm text-muted-text">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> Fast Responses
+            </div>
+            <div class="flex items-center gap-2 text-sm text-muted-text">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> API Ready
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard UI Mockup -->
+        <div class="relative lg:h-[600px] rounded-2xl border border-border/50 bg-surface/30 backdrop-blur-3xl overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 200ms;">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent"></div>
+          <div class="flex flex-col h-full relative z-10 p-4">
+            <div class="flex items-center gap-2 mb-6 border-b border-border/50 pb-4">
+              <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+            </div>
+            
+            <div class="flex-1 flex flex-col gap-4 overflow-hidden">
+              <div class="self-end bg-primary/20 text-primary border border-primary/20 px-4 py-2 rounded-2xl rounded-tr-sm max-w-[80%] text-sm shadow-sm relative">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+              </div>
+              
+              <div id="ai-response" class="self-start bg-surface border border-border/50 px-4 py-3 rounded-2xl rounded-tl-sm max-w-[90%] flex flex-col gap-3 opacity-0 translate-y-4 transition-all duration-700">
+                <p class="text-sm text-muted-text">I've generated the python script using pandas and matplotlib.</p>
+                <div class="bg-black/50 rounded-lg p-3 font-mono text-xs text-secondary overflow-x-auto border border-border/30">
+                  <div class="flex items-center gap-2 text-muted-text mb-2 pb-2 border-b border-border/30">
+                    <i data-lucide="terminal" class="w-3 h-3"></i> script.py
+                  </div>
+                  <code>
+                    <span class="text-accent">import</span> pandas <span class="text-accent">as</span> pd<br/>
+                    <span class="text-accent">import</span> matplotlib.pyplot <span class="text-accent">as</span> plt<br/>
+                    <br/>
+                    df = pd.read_csv(<span class="text-[#00E5A8]">'sales.csv'</span>)<br/>
+                    df.plot(kind=<span class="text-[#00E5A8]">'bar'</span>, x=<span class="text-[#00E5A8]">'Date'</span>, y=<span class="text-[#00E5A8]">'Revenue'</span>)<br/>
+                    plt.show()
+                  </code>
+                </div>
+              </div>
+            </div>
+            
+            <div id="ai-typing-indicator" class="mt-4 relative transition-opacity">
+              <div class="absolute -inset-1 bg-gradient-to-r from-primary/30 via-secondary/30 to-accent/30 rounded-xl blur opacity-30"></div>
+              <div class="relative bg-surface/80 border border-border/50 rounded-xl p-3 flex items-center">
+                <div class="flex-1 h-2 bg-white/10 rounded-full overflow-hidden flex items-center">
+                  <div class="h-full bg-primary w-1/3 rounded-full animate-pulse" style="animation-duration: 1.5s;"></div>
+                </div>
+                <span class="text-xs text-muted-text ml-3">ChatBolt is typing...</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Floating Orbs -->
+          <div class="absolute top-20 -right-10 w-32 h-32 bg-secondary/30 rounded-full blur-3xl pointer-events-none floating"></div>
+          <div class="absolute bottom-20 -left-10 w-40 h-40 bg-accent/30 rounded-full blur-3xl pointer-events-none floating" style="animation-delay: -3s;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 max-w-2xl mx-auto animate-on-scroll">
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">Limitless Capabilities.</h2>
+        <p class="text-muted-text text-lg">
+          Everything you need to supercharge your workflow, elegantly packed into one platform.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 100ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="message-square" class="w-6 h-6 text-primary"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">AI Chat Assistant</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Engage in contextual, hyper-fast conversations with our advanced reasoning engine.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 200ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="pen-tool" class="w-6 h-6 text-secondary"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">AI Writing</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Generate copy, emails, and essays with perfect tone and grammar instantly.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 300ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="code-2" class="w-6 h-6 text-accent"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">Code Generation</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Build software faster. ChatBolt writes, debugs, and explains code across 40+ languages.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 400ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="image" class="w-6 h-6 text-primary"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">Image Analysis</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Upload images and get instant insights, data extraction, or visual modifications.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 500ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="mic" class="w-6 h-6 text-secondary"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">Voice Assistant</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Speak naturally. Real-time voice processing for hands-free AI interaction.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card p-8 rounded-2xl group relative overflow-hidden animate-on-scroll" style="transition-delay: 600ms;">
+          <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 border border-border/50 group-hover:scale-110 transition-transform">
+            <i data-lucide="file-text" class="w-6 h-6 text-accent"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-white">Document Intelligence</h3>
+          <p class="text-muted-text leading-relaxed text-sm">Summarize PDFs, extract data from spreadsheets, and query your knowledge base.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section id="solutions" class="py-24 border-y border-border/30 bg-surface/20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-16 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Built for Everyone.</h2>
+        <p class="text-muted-text max-w-xl text-lg">
+          ChatBolt adapts to your specific needs, offering tailored tools for every industry and profession.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Solution Cards -->
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 100ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="laptop" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Developers</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Accelerate your coding workflow with instant snippets and debugging.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+        
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 200ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="rocket" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Startups</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Scale faster with AI-driven market research and automation.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 300ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="building-2" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Businesses</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Enterprise-grade security and team collaboration features.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 400ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Students</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Learn faster with an AI tutor that explains complex concepts.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+        
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 500ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="megaphone" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Marketing Teams</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Generate high-converting copy and campaign ideas in seconds.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+
+        <div class="group flex gap-4 p-6 rounded-2xl border border-border/40 hover:bg-surface/60 transition-all cursor-pointer animate-on-scroll" style="transition-delay: 600ms;">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-border/50 group-hover:border-primary/30 transition-colors">
+            <i data-lucide="headset" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white group-hover:text-primary transition-colors">Customer Support</h3>
+            <p class="text-sm text-muted-text mb-3 leading-relaxed">Resolve tickets instantly with intelligent AI drafting.</p>
+            <span class="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Learn more &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">Simple, Transparent Pricing.</h2>
+        <p class="text-muted-text text-lg">Choose the perfect plan for your needs.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Starter -->
+        <div class="relative rounded-3xl p-8 flex flex-col glass-card animate-on-scroll" style="transition-delay: 100ms;">
+          <h3 class="text-xl font-semibold mb-2">Starter</h3>
+          <p class="text-sm text-muted-text mb-6 h-10">For individuals exploring AI.</p>
+          <div class="mb-8 flex items-baseline gap-1">
+            <span class="text-4xl font-bold">Free</span>
+          </div>
+          <button class="w-full py-3 rounded-full font-medium mb-8 transition-all bg-white/5 border border-border hover:bg-white/10 text-white">
+            Get Started Free
+          </button>
+          <div class="flex flex-col gap-4 mt-auto">
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Basic AI Chat</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Limited Messages</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Standard Speed</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Community Support</div>
+          </div>
+        </div>
+
+        <!-- Pro -->
+        <div class="relative rounded-3xl p-8 flex flex-col bg-surface border-primary shadow-[0_0_30px_rgba(0,229,168,0.15)] border-2 md:scale-105 z-10 animate-on-scroll" style="transition-delay: 200ms;">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-black text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
+          <h3 class="text-xl font-semibold mb-2">Pro</h3>
+          <p class="text-sm text-muted-text mb-6 h-10">For heavy users and professionals.</p>
+          <div class="mb-8 flex items-baseline gap-1">
+            <span class="text-4xl font-bold">$20</span><span class="text-muted-text">/mo</span>
+          </div>
+          <button class="w-full py-3 rounded-full font-medium mb-8 transition-all bg-primary text-black hover:bg-primary/90 glow">
+            Upgrade to Pro
+          </button>
+          <div class="flex flex-col gap-4 mt-auto">
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-primary"></i> Unlimited AI Chat</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-primary"></i> Image Analysis</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-primary"></i> Voice Assistant</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-primary"></i> Priority Speed</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-primary"></i> API Access (Limited)</div>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="relative rounded-3xl p-8 flex flex-col glass-card animate-on-scroll" style="transition-delay: 300ms;">
+          <h3 class="text-xl font-semibold mb-2">Enterprise</h3>
+          <p class="text-sm text-muted-text mb-6 h-10">For teams scaling with AI.</p>
+          <div class="mb-8 flex items-baseline gap-1">
+            <span class="text-4xl font-bold">Custom</span>
+          </div>
+          <button class="w-full py-3 rounded-full font-medium mb-8 transition-all bg-white/5 border border-border hover:bg-white/10 text-white">
+            Contact Sales
+          </button>
+          <div class="flex flex-col gap-4 mt-auto">
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Everything in Pro</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Unlimited API Access</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Enterprise Security</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Dedicated Support</div>
+            <div class="flex items-center gap-3 text-sm text-muted-text"><i data-lucide="check" class="w-4 h-4 text-white/40"></i> Custom Models</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Docs Section -->
+  <section id="docs" class="py-24 bg-surface/20 border-y border-border/30">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Developer First.</h2>
+        <p class="text-muted-text text-lg mb-10 leading-relaxed">
+          Integrate ChatBolt into your own applications with our robust APIs and SDKs. Comprehensive documentation to get you shipped in minutes.
+        </p>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <a href="#" class="flex items-center gap-3 p-4 rounded-xl border border-border/50 hover:bg-surface hover:border-primary/50 transition-all group">
+            <i data-lucide="book" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+            <span class="text-sm font-medium text-white/80 group-hover:text-white">Getting Started</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 p-4 rounded-xl border border-border/50 hover:bg-surface hover:border-primary/50 transition-all group">
+            <i data-lucide="code" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+            <span class="text-sm font-medium text-white/80 group-hover:text-white">API Reference</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 p-4 rounded-xl border border-border/50 hover:bg-surface hover:border-primary/50 transition-all group">
+            <i data-lucide="layers" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+            <span class="text-sm font-medium text-white/80 group-hover:text-white">SDKs</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 p-4 rounded-xl border border-border/50 hover:bg-surface hover:border-primary/50 transition-all group">
+            <i data-lucide="key" class="w-5 h-5 text-muted-text group-hover:text-primary transition-colors"></i>
+            <span class="text-sm font-medium text-white/80 group-hover:text-white">Authentication</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative bg-black rounded-2xl border border-border/50 overflow-hidden shadow-2xl animate-on-scroll" style="transition-delay: 200ms;">
+        <div class="flex items-center px-4 py-3 border-b border-white/10 bg-white/5">
+          <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+          </div>
+          <div class="mx-auto text-xs text-muted-text font-mono">POST /v1/chat/completions</div>
+        </div>
+        <div class="p-6 font-mono text-sm leading-relaxed overflow-x-auto">
+          <span class="text-[#5B8CFF]">curl</span> <span class="text-white">-X POST</span> https://api.chatbolt.ai/v1/chat/completions \<br/>
+          <span class="text-white ml-4">-H</span> <span class="text-[#00E5A8]">"Authorization: Bearer YOUR_API_KEY"</span> \<br/>
+          <span class="text-white ml-4">-H</span> <span class="text-[#00E5A8]">"Content-Type: application/json"</span> \<br/>
+          <span class="text-white ml-4">-d</span> <span class="text-[#8B5CF6]">'{'</span><br/>
+          <span class="text-white ml-8">"model":</span> <span class="text-[#00E5A8]">"chatbolt-4"</span>,<br/>
+          <span class="text-white ml-8">"messages":</span> [<br/>
+          <span class="text-white ml-12">{"role": "user", "content": "Hello!"}</span><br/>
+          <span class="text-white ml-8">]</span><br/>
+          <span class="text-[#8B5CF6]">}'</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-24 bg-surface/10 border-t border-border/30">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+        <p class="text-muted-text">Everything you need to know about the product and billing.</p>
+      </div>
+
+      <div class="flex flex-col gap-4 animate-on-scroll">
+        <!-- FAQ 1 -->
+        <div class="border border-border/50 rounded-2xl overflow-hidden bg-surface/20">
+          <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+            <span class="font-medium text-lg text-white/90">What is ChatBolt?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-muted-text"></i>
+          </button>
+          <div class="faq-answer px-6 pb-5 pt-0 text-muted-text leading-relaxed">
+            ChatBolt is a next-generation AI assistant that helps individuals and teams automate workflows, write code, analyze data, and generate content at unprecedented speeds.
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="border border-border/50 rounded-2xl overflow-hidden bg-surface/20">
+          <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+            <span class="font-medium text-lg text-white/90">How secure is my data?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-muted-text"></i>
+          </button>
+          <div class="faq-answer px-6 pb-5 pt-0 text-muted-text leading-relaxed">
+            We employ enterprise-grade encryption (AES-256) at rest and in transit. Your data is never used to train our base models without explicit consent.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="border border-border/50 rounded-2xl overflow-hidden bg-surface/20">
+          <button class="faq-btn w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+            <span class="font-medium text-lg text-white/90">Which AI models are supported?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-muted-text"></i>
+          </button>
+          <div class="faq-answer px-6 pb-5 pt-0 text-muted-text leading-relaxed">
+            ChatBolt utilizes a proprietary blend of cutting-edge foundational models, optimized specifically for low latency and high reasoning capabilities.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 md:py-32 relative overflow-hidden text-center">
+    <!-- Animated glowing background -->
+    <div class="absolute inset-0 bg-primary/5">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[150px] pointer-events-none float"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 relative z-10 animate-on-scroll">
+      <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+        Ready to Experience <span class="text-gradient">Smarter AI?</span>
+      </h2>
+      
+      <p class="text-xl text-muted-text mb-10">
+        Start building with ChatBolt today and join thousands of developers and teams shipping faster.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button class="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-black font-semibold px-8 py-4 rounded-full hover:bg-primary/90 transition-all glow shadow-[0_0_30px_rgba(0,229,168,0.4)]">
+          Get Started Free
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+        <button class="w-full sm:w-auto flex items-center justify-center bg-surface/50 text-white font-medium px-8 py-4 rounded-full border border-border hover:bg-surface transition-all">
+          Contact Sales
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="bg-surface/30 border-t border-border/50 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+        <div class="col-span-2 lg:col-span-2">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5 text-primary"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-white">ChatBolt</span>
+          </div>
+          <p class="text-muted-text mb-8 max-w-sm">
+            Lightning-fast AI conversations for everyone. Build, create, analyze, and automate at the speed of thought.
+          </p>
+          
+          <form class="flex gap-2" onsubmit="event.preventDefault()">
+            <input 
+              type="email" 
+              placeholder="Subscribe to our newsletter" 
+              class="bg-black/50 border border-border rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-primary/50 w-full max-w-[240px]"
+            >
+            <button class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-border">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-6">Product</h4>
+          <ul class="flex flex-col gap-4 text-sm text-muted-text">
+            <li><a href="#" class="hover:text-primary transition-colors">Features</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Pricing</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Docs</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">API</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-6">Company</h4>
+          <ul class="flex flex-col gap-4 text-sm text-muted-text">
+            <li><a href="#" class="hover:text-primary transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-6">Legal</h4>
+          <ul class="flex flex-col gap-4 text-sm text-muted-text">
+            <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Security Settings</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border/30 gap-6">
+        <p class="text-sm text-muted-text">
+          &copy; 2026 ChatBolt AI, Inc. All rights reserved.
+        </p>
+        
+        <div class="flex items-center gap-4">
+          <a href="#" class="text-muted-text hover:text-white transition-colors">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-muted-text hover:text-[#1DA1F2] transition-colors">
+            <i data-lucide="twitter" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-muted-text hover:text-[#0A66C2] transition-colors">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>

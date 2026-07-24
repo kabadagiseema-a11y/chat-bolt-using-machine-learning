@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 10, 10, 10;
+    --background-end-rgb: 10, 10, 10;
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: rgb(var(--background-start-rgb));
+    @apply antialiased selection:bg-primary/30 selection:text-primary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass {
+    @apply bg-surface/50 backdrop-blur-md border border-border;
+  }
+  
+  .glass-card {
+    @apply bg-surface/40 backdrop-blur-lg border border-border/50 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+  
+  .glow {
+    box-shadow: 0 0 20px rgba(0, 229, 168, 0.15);
+  }
+  
+  .glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 229, 168, 0.3);
+  }
+}
